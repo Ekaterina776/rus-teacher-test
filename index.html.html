@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест: Подходите ли вы для профессии учителя русского языка и литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --color-bg:     #fdfaf5;
+      --color-text:   #2f1e0e;
+      --color-accent: #8b0000;      /* тёмно-красный, как старые переплёты */
+      --color-border: #c9a96e;
+      --color-header: #4a2c0f;
+      --color-shadow: rgba(139,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'PT Serif', Georgia, serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      background-image: 
+        radial-gradient(circle at 2px 2px, #e8d9c5 1px, transparent 1px),
+        linear-gradient(45deg, transparent 50%, rgba(201,169,110,0.05) 50%);
+      background-size: 40px 40px, 100px 100px;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fffef9;
+      border: 3px double var(--color-border);
+      border-radius: 16px;
+      padding: 50px 40px;
+      box-shadow: 0 15px 50px var(--color-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      box-shadow: 0 20px 60px var(--color-shadow);
+    }
+
+    .container::before {
+      content: "«Русская словесность»";
+      position: absolute;
+      top: 20px; right: 35px;
+      font-family: 'Old Standard TT', serif;
+      font-size: 1.3rem;
+      color: var(--color-border);
+      opacity: 0.35;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .container::after {
+      content: "";
+      position: absolute;
+      bottom: -50px; left: -50px;
+      width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(139,0,0,0.08), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--color-header);
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 0.7em;
+      letter-spacing: -0.6px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    }
+
+    h1 span {
+      color: var(--color-accent);
+      font-style: italic;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 1.15rem;
+      margin: 0 auto 3rem;
+      max-width: 720px;
+      color: #3c2a1a;
+      font-style: italic;
+    }
+
+    .question {
+      margin-bottom: 2.5rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255,248,238,0.5);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .question:hover {
+      background: rgba(255,248,238,0.8);
+      transform: translateY(-2px);
+    }
+
+    .q-number {
+      font-family: 'Old Standard TT', serif;
+      font-size: 1.7rem;
+      color: var(--color-accent);
+      margin-right: 0.6em;
+      font-weight: bold;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scale label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 10px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      min-width: 80px;
+      transition: all 0.2s ease;
+      background: #fffef9;
+    }
+
+    .scale label:hover {
+      background: #fff8ee;
+      border-color: var(--color-accent);
+      transform: scale(1.05);
+    }
+
+    input[type="radio"] {
+      margin-bottom: 8px;
+    }
+
+    #result {
+      margin-top: 3.5rem;
+      padding: 3rem;
+      background: linear-gradient(135deg, #fffaf0, #fef8f0);
+      border: 3px double var(--color-border);
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+      box-shadow: 0 10px 30px var(--color-shadow);
+    }
+
+    #percent {
+      font-size: 4rem;
+      font-weight: bold;
+      color: var(--color-accent);
+      margin: 0.5em 0;
+      font-family: 'Cormorant Garamond', serif;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #interpretation {
+      font-size: 1.4rem;
+      margin: 1.2em 0;
+      line-height: 1.5;
+      color: #3c2a1a;
+    }
+
+    button#submit {
+      display: block;
+      margin: 3rem auto 1.5rem;
+      padding: 18px 70px;
+      font-size: 1.4rem;
+      font-family: 'PT Serif', serif;
+      background: var(--color-accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    button#submit:hover {
+      background: #a00000;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(139,0,0,0.25);
+    }
+
+    button#reset {
+      margin-top: 1.5rem;
+      padding: 12px 50px;
+      font-size: 1.2rem;
+      background: var(--color-border);
+      color: var(--color-header);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button#reset:hover {
+      background: #d9c2a3;
+      transform: translateY(-2px);
+    }
+
+    .small-note {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #6b5a48;
+      margin-top: 3rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 35px 25px; }
+      h1 { font-size: 2.2rem; }
+      .scale { flex-wrap: wrap; justify-content: center; }
+      .scale label { min-width: 60px; font-size: 0.9rem; padding: 8px 12px; }
+      #percent { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Насколько вам подходит профессия<br><span>учителя русского языка и литературы</span></h1>
+
+  <div class="intro">
+    Оцените каждое утверждение по шкале от 1 до 5<br>
+    <strong>1</strong> — совсем не про меня&nbsp;&nbsp;•&nbsp;&nbsp;
+    <strong>5</strong> — полностью про меня
+  </div>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <div><span class="q-number">1</span><span class="q-text">Я свободно владею правилами русской грамматики и могу объяснить их другим.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q1" value="1">1</label>
+        <label><input type="radio" name="q1" value="2">2</label>
+        <label><input type="radio" name="q1" value="3">3</label>
+        <label><input type="radio" name="q1" value="4">4</label>
+        <label><input type="radio" name="q1" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">2</span><span class="q-text">Я без ошибок пишу тексты на русском языке, включая сложные конструкции.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q2" value="1">1</label>
+        <label><input type="radio" name="q2" value="2">2</label>
+        <label><input type="radio" name="q2" value="3">3</label>
+        <label><input type="radio" name="q2" value="4">4</label>
+        <label><input type="radio" name="q2" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">3</span><span class="q-text">Я знаком с основными стилями русского языка (научный, художественный, публицистический).</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q3" value="1">1</label>
+        <label><input type="radio" name="q3" value="2">2</label>
+        <label><input type="radio" name="q3" value="3">3</label>
+        <label><input type="radio" name="q3" value="4">4</label>
+        <label><input type="radio" name="q3" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">4</span><span class="q-text">Я читал и могу анализировать ключевые произведения русской литературы (Пушкин, Толстой, Достоевский и т.д.).</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q4" value="1">1</label>
+        <label><input type="radio" name="q4" value="2">2</label>
+        <label><input type="radio" name="q4" value="3">3</label>
+        <label><input type="radio" name="q4" value="4">4</label>
+        <label><input type="radio" name="q4" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">5</span><span class="q-text">Я интересуюсь современной русской литературой и могу обсуждать её.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q5" value="1">1</label>
+        <label><input type="radio" name="q5" value="2">2</label>
+        <label><input type="radio" name="q5" value="3">3</label>
+        <label><input type="radio" name="q5" value="4">4</label>
+        <label><input type="radio" name="q5" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">6</span><span class="q-text">Я знаю мировую литературу и могу сравнивать её с русской (Шекспир, Гёте и т.д.).</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q6" value="1">1</label>
+        <label><input type="radio" name="q6" value="2">2</label>
+        <label><input type="radio" name="q6" value="3">3</label>
+        <label><input type="radio" name="q6" value="4">4</label>
+        <label><input type="radio" name="q6" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">7</span><span class="q-text">Я умею объяснять сложные темы простым языком.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q7" value="1">1</label>
+        <label><input type="radio" name="q7" value="2">2</label>
+        <label><input type="radio" name="q7" value="3">3</label>
+        <label><input type="radio" name="q7" value="4">4</label>
+        <label><input type="radio" name="q7" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">8</span><span class="q-text">У меня есть терпение работать с людьми, которые медленно усваивают материал.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q8" value="1">1</label>
+        <label><input type="radio" name="q8" value="2">2</label>
+        <label><input type="radio" name="q8" value="3">3</label>
+        <label><input type="radio" name="q8" value="4">4</label>
+        <label><input type="radio" name="q8" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">9</span><span class="q-text">Я могу мотивировать других к чтению и изучению языка.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q9" value="1">1</label>
+        <label><input type="radio" name="q9" value="2">2</label>
+        <label><input type="radio" name="q9" value="3">3</label>
+        <label><input type="radio" name="q9" value="4">4</label>
+        <label><input type="radio" name="q9" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">10</span><span class="q-text">Я креативен в придумывании заданий или уроков (например, ролевые игры по литературе).</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q10" value="1">1</label>
+        <label><input type="radio" name="q10" value="2">2</label>
+        <label><input type="radio" name="q10" value="3">3</label>
+        <label><input type="radio" name="q10" value="4">4</label>
+        <label><input type="radio" name="q10" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">11</span><span class="q-text">Я легко общаюсь с детьми или подростками.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q11" value="1">1</label>
+        <label><input type="radio" name="q11" value="2">2</label>
+        <label><input type="radio" name="q11" value="3">3</label>
+        <label><input type="radio" name="q11" value="4">4</label>
+        <label><input type="radio" name="q11" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">12</span><span class="q-text">Я эмпатичен и могу понимать эмоции учеников через тексты или разговоры.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q12" value="1">1</label>
+        <label><input type="radio" name="q12" value="2">2</label>
+        <label><input type="radio" name="q12" value="3">3</label>
+        <label><input type="radio" name="q12" value="4">4</label>
+        <label><input type="radio" name="q12" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">13</span><span class="q-text">Я стрессоустойчив и не раздражаюсь от повторяющихся вопросов.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q13" value="1">1</label>
+        <label><input type="radio" name="q13" value="2">2</label>
+        <label><input type="radio" name="q13" value="3">3</label>
+        <label><input type="radio" name="q13" value="4">4</label>
+        <label><input type="radio" name="q13" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">14</span><span class="q-text">Я организован и могу планировать уроки заранее.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q14" value="1">1</label>
+        <label><input type="radio" name="q14" value="2">2</label>
+        <label><input type="radio" name="q14" value="3">3</label>
+        <label><input type="radio" name="q14" value="4">4</label>
+        <label><input type="radio" name="q14" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">15</span><span class="q-text">Мне нравится делиться знаниями о языке и литературе.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q15" value="1">1</label>
+        <label><input type="radio" name="q15" value="2">2</label>
+        <label><input type="radio" name="q15" value="3">3</label>
+        <label><input type="radio" name="q15" value="4">4</label>
+        <label><input type="radio" name="q15" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">16</span><span class="q-text">Я готов постоянно учиться и развиваться в этой области (курсы, семинары).</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q16" value="1">1</label>
+        <label><input type="radio" name="q16" value="2">2</label>
+        <label><input type="radio" name="q16" value="3">3</label>
+        <label><input type="radio" name="q16" value="4">4</label>
+        <label><input type="radio" name="q16" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">17</span><span class="q-text">Я вижу себя в роли учителя на долгосрочной основе.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q17" value="1">1</label>
+        <label><input type="radio" name="q17" value="2">2</label>
+        <label><input type="radio" name="q17" value="3">3</label>
+        <label><input type="radio" name="q17" value="4">4</label>
+        <label><input type="radio" name="q17" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">18</span><span class="q-text">Я могу анализировать тексты на глубокий смысл, символику и контекст.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q18" value="1">1</label>
+        <label><input type="radio" name="q18" value="2">2</label>
+        <label><input type="radio" name="q18" value="3">3</label>
+        <label><input type="radio" name="q18" value="4">4</label>
+        <label><input type="radio" name="q18" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">19</span><span class="q-text">Я умею работать с группами людей разного возраста.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q19" value="1">1</label>
+        <label><input type="radio" name="q19" value="2">2</label>
+        <label><input type="radio" name="q19" value="3">3</label>
+        <label><input type="radio" name="q19" value="4">4</label>
+        <label><input type="radio" name="q19" value="5">5</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div><span class="q-number">20</span><span class="q-text">Русская словесность вызывает у меня живой интерес и приносит настоящее счастье.</span></div>
+      <div class="scale">
+        <label><input type="radio" name="q20" value="1">1</label>
+        <label><input type="radio" name="q20" value="2">2</label>
+        <label><input type="radio" name="q20" value="3">3</label>
+        <label><input type="radio" name="q20" value="4">4</label>
+        <label><input type="radio" name="q20" value="5">5</label>
+      </div>
+    </div>
+
+    <button type="button" id="submit">Показать результат</button>
+
+  </form>
+
+  <div id="result">
+    <h2>Ваш результат</h2>
+    <div id="percent">— %</div>
+    <div id="interpretation"></div>
+    <button id="reset">Пройти тест заново</button>
+  </div>
+
+  <div class="small-note">
+    Это самооценочный тест. Реальная пригодность определяется также знаниями, практикой и личным собеседованием. Удачи в выборе пути!
+  </div>
+</div>
+
+<script>
+  document.getElementById('submit').addEventListener('click', () => {
+    const form = document.getElementById('quizForm');
+    const radios = form.querySelectorAll('input[type="radio"]');
+    
+    let answered = 0;
+    let total = 0;
+
+    for (let i = 1; i <= 20; i++) {
+      const selected = form.querySelector(`input[name="q${i}"]:checked`);
+      if (selected) {
+        answered++;
+        total += Number(selected.value);
+      }
+    }
+
+    if (answered < 20) {
+      alert('Пожалуйста, ответьте на все вопросы!');
+      return;
+    }
+
+    const max = 20 * 5;
+    const percent = Math.round((total / max) * 100);
+
+    let text = '';
+    if      (percent <= 20) text = 'Низкая склонность. Возможно, стоит рассмотреть другие сферы, где ваши таланты раскроются полнее.';
+    else if (percent <= 40) text = 'Ниже среднего. Есть потенциал, но потребуется серьёзная работа над навыками и мотивацией.';
+    else if (percent <= 60) text = 'Средний результат. У вас есть база — развивайте педагогические умения и углубляйте знания.';
+    else if (percent <= 80) text = 'Хороший потенциал! Вы хорошо подходите, с небольшими доработками сможете стать отличным учителем.';
+    else                    text = 'Отличный результат! Вы — настоящий энтузиаст, и эта профессия принесёт вам успех и радость.';
+
+    document.getElementById('percent').textContent = percent + ' %';
+    document.getElementById('interpretation').textContent = text;
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').scrollIntoView({behavior: 'smooth'});
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    location.reload();
+  });
+</script>
+
+</body>
+</html>
